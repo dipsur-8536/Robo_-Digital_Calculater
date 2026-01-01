@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Animated Calculator</title>
+    <link rel="stylesheet" href="INDEX.CSS">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="particles">
+        <span style="left:10%; animation-duration:4s;"></span>
+        <span style="left:30%; animation-duration:7s; width:20px; height:20px;"></span>
+        <span style="left:50%; animation-duration:6s;"></span>
+        <span style="left:70%; animation-duration:5s; width:10px; height:10px;"></span>
+        <span style="left:90%; animation-duration:8s;"></span>
+    </div>
+
+    <!-- The Flying Robot -->
+    <div id="robot-container">
+        <div id="robot-msg" class="speech-bubble">Hello! I'm watching your math.</div>
+        <div class="robot-body">
+            <div class="antenna"></div>
+            <div class="robot-hand hand-left"></div>
+            <div class="robot-hand hand-right"></div>
+            <div class="face-screen">
+                <div class="eye"><div class="pupil" id="pupil-left"></div></div>
+                <div class="eye"><div class="pupil" id="pupil-right"></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Calculator -->
+    <div class="container">
+        <div class="brand">AI CALCULATOR PRO</div>
+        <div class="display">
+            <input type="text" id="display-screen" placeholder="0" readonly>
+        </div>
+        
+        <div class="buttons">
+            <!-- Row 1 -->
+            <button class="clear" onclick="clearScreen()">AC</button>
+            <button class="function" onclick="deleteChar()">DEL</button>
+            <button class="function" onclick="appendToScreen('(')">(</button>
+            <button class="function" onclick="appendToScreen(')')">)</button>
+            
+            <!-- Row 2 -->
+            <button class="function" onclick="calculateFunction('sin')">sin</button>
+            <button class="function" onclick="calculateFunction('cos')">cos</button>
+            <button class="function" onclick="calculateFunction('tan')">tan</button>
+            <button class="operator" onclick="appendToScreen('/')">÷</button>
+            
+            <!-- Row 3 -->
+            <button class="function" onclick="calculateFunction('sqrt')">√</button>
+            <button onclick="appendToScreen('7')">7</button>
+            <button onclick="appendToScreen('8')">8</button>
+            <button onclick="appendToScreen('9')">9</button>
+            <button class="operator" onclick="appendToScreen('*')">×</button>
+            
+            <!-- Row 4 -->
+            <button class="function" onclick="calculateFunction('log')">log</button>
+            <button onclick="appendToScreen('4')">4</button>
+            <button onclick="appendToScreen('5')">5</button>
+            <button onclick="appendToScreen('6')">6</button>
+            <button class="operator" onclick="appendToScreen('-')">-</button>
+            
+            <!-- Row 5 -->
+            <button class="function" onclick="appendToScreen('Math.PI')">π</button>
+            <button onclick="appendToScreen('1')">1</button>
+            <button onclick="appendToScreen('2')">2</button>
+            <button onclick="appendToScreen('3')">3</button>
+            <button class="operator" onclick="appendToScreen('+')">+</button>
+            
+            <!-- Row 6 -->
+            <button class="function" onclick="calculateFunction('pow')">x²</button>
+            <button onclick="appendToScreen('0')">0</button>
+            <button onclick="appendToScreen('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

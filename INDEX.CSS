@@ -1,0 +1,282 @@
+/* refined_theme.css */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #2b1055, #7597de);
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Background floating particles */
+.particles span {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: move 10s linear infinite;
+}
+
+@keyframes move {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+}
+
+/* --- CALCULATOR CONTAINER --- */
+.container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    padding: 25px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    width: 380px;
+    z-index: 10;
+    transition: transform 0.3s;
+}
+
+.container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 255, 255, 0.1);
+}
+
+.brand {
+    text-align: right;
+    font-family: 'Orbitron', sans-serif;
+    color: #00d2ff;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #00d2ff;
+}
+
+#display-screen {
+    width: 100%;
+    height: 80px;
+    border: none;
+    outline: none;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    color: #fff;
+    text-align: right;
+    padding: 20px;
+    font-size: 2.2rem;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.operator {
+    background: rgba(255, 0, 100, 0.6);
+    font-weight: bold;
+    color: #fff;
+}
+button.operator:hover { background: rgba(255, 0, 100, 0.8); box-shadow: 0 0 15px #ff0064; }
+
+button.function {
+    background: rgba(0, 210, 255, 0.4);
+    font-size: 0.9rem;
+}
+button.function:hover { background: rgba(0, 210, 255, 0.6); box-shadow: 0 0 15px #00d2ff; }
+
+button.clear { background: #ff4757; }
+button.clear:hover { background: #ff6b81; box-shadow: 0 0 15px #ff4757; }
+
+button.equal {
+    grid-column: span 2;
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+}
+button.equal:hover { box-shadow: 0 0 20px #00d2ff; }
+
+
+/* --- ROBOT CSS --- */
+#robot-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 200px;
+    pointer-events: none; /* Mouseover handled by JS, clicks by body */
+    z-index: 100;
+    /* animation: floatRobot 6s ease-in-out infinite; <--- Removed, handled by JS for realism */
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); /* Slower, smoother "drift" */
+    will-change: transform;
+}
+
+@keyframes floatRobot {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.speech-bubble {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: 160px;
+    text-align: center;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: auto;
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 8px 0;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.9) transparent transparent transparent;
+}
+.speech-bubble.show { opacity: 1; }
+
+.robot-body {
+    pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: #e0e0e0;
+    border-radius: 50% 50% 40% 40%;
+    margin: 0 auto;
+    box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2), 0 10px 20px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffffff, #cfcfcf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Robot Head Details */
+.antenna {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 20px;
+    background: #bbb;
+}
+.antenna::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -3px;
+    width: 10px;
+    height: 10px;
+    background: #ff4757; /* Red light */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4757;
+    animation: blink 2s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1;} 50% { opacity: 0.3; } }
+
+.face-screen {
+    width: 80px;
+    height: 50px;
+    background: #111;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+    box-shadow: inset 0 0 10px #000;
+    border: 2px solid #555;
+    position: relative;
+    top: -5px;
+}
+
+.eye {
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+}
+
+.pupil {
+    width: 8px;
+    height: 8px;
+    background: #00d2ff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Start centered */
+    box-shadow: 0 0 5px #00d2ff;
+}
+
+.robot-hand {
+    position: absolute;
+    width: 25px;
+    height: 40px;
+    background: linear-gradient(#ddd, #bbb);
+    border-radius: 15px;
+    top: 50%;
+    z-index: -1;
+    transition: transform 0.2s;
+}
+.hand-left { left: -15px; transform: rotate(20deg); }
+.hand-right { right: -15px; transform: rotate(-20deg); }
+
+/* Animation class for robot when error occurs */
+.robot-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
